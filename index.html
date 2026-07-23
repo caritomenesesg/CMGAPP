@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+<meta name="theme-color" content="#1C1917"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<title>CMG® · Carito Meneses Garzón</title>
+<meta name="description" content="Tu espacio de bienestar consciente. Calma · Mejora · Guía"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,200;0,9..144,300;0,9..144,400;1,9..144,200;1,9..144,300;1,9..144,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html,body,#root{height:100%;background:#1C1917;}
+@keyframes breathe{0%,100%{transform:scale(1);}50%{transform:scale(1.03);}}
+@keyframes glowP{0%,100%{opacity:.14;}50%{opacity:.36;}}
+@keyframes shimmerG{0%{background-position:-200% center;}100%{background-position:200% center;}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+@keyframes toastIn{from{opacity:0;transform:translateX(-50%) translateY(8px);}to{opacity:1;transform:translateX(-50%) translateY(0);}}
+@keyframes lineIn{from{transform:scaleX(0);transform-origin:left;}to{transform:scaleX(1);}}
+.cmg{font-family:'Jost',sans-serif;-webkit-font-smoothing:antialiased;}
+.fade-up{animation:fadeUp .38s ease both;}
+textarea,input[type=text]{font-family:'Jost',sans-serif;font-size:14px;line-height:1.7;border:1px solid rgba(176,141,87,.2);border-radius:16px;padding:14px 16px;background:rgba(176,141,87,.03);color:#1C1917;outline:none;resize:none;width:100%;transition:border-color .22s,box-shadow .22s;}
+textarea:focus,input[type=text]:focus{border-color:rgba(176,141,87,.5);box-shadow:0 0 0 3px rgba(176,141,87,.07);}
+input[type=range]{accent-color:#B08D57;width:100%;cursor:pointer;}
+.nav-cmg{position:fixed;bottom:0;left:0;right:0;z-index:50;background:rgba(28,25,23,.96);backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);border-top:1px solid rgba(176,141,87,.22);}
+.nav-btn{display:flex;flex-direction:column;align-items:center;gap:3px;padding:11px 18px;border:none;background:none;cursor:pointer;font-family:'Jost',sans-serif;font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;transition:color .2s;}
+.nav-btn.on{color:#D4A96A;}.nav-btn.off{color:rgba(255,255,255,.26);}
+.card-cmg{background:#FFF;border:1px solid rgba(176,141,87,.14);border-radius:22px;box-shadow:0 2px 18px rgba(28,25,23,.07),0 1px 4px rgba(28,25,23,.04);transition:transform .2s,box-shadow .22s;}
+.card-glass{background:rgba(255,255,255,.07);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.11);border-radius:20px;}
+.btn-d{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,#C9A050 0%,#9A7030 100%);color:#FAF6EF;border:none;border-radius:50px;font-family:'Jost',sans-serif;font-weight:600;font-size:14px;letter-spacing:.04em;cursor:pointer;box-shadow:0 4px 18px rgba(176,141,87,.36);transition:transform .18s,box-shadow .18s;}
+.btn-d:hover{transform:translateY(-2px);box-shadow:0 8px 26px rgba(176,141,87,.46);}
+.btn-d:active{transform:scale(.97);}
+.btn-d:disabled{opacity:.32;cursor:not-allowed;transform:none;box-shadow:none;}
+.btn-o{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:transparent;border:1.5px solid rgba(176,141,87,.45);color:#B08D57;border-radius:50px;font-family:'Jost',sans-serif;font-weight:500;font-size:14px;letter-spacing:.04em;cursor:pointer;transition:all .18s;}
+.btn-o:hover{background:rgba(176,141,87,.07);border-color:#B08D57;}
+.toast-cmg{position:fixed;bottom:86px;left:50%;transform:translateX(-50%);background:#1C1917;color:#D4A96A;border:1px solid rgba(176,141,87,.32);border-radius:50px;padding:9px 24px;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;z-index:60;white-space:nowrap;box-shadow:0 4px 24px rgba(0,0,0,.35);animation:toastIn .24s ease;}
+.prog-g{height:2px;border-radius:4px;background:linear-gradient(90deg,#B08D57,#E8D9BC 50%,#B08D57);background-size:200%;animation:shimmerG 3s linear infinite;}
+.div-cmg{display:flex;align-items:center;gap:12px;font-size:9px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:#B08D57;}
+.div-cmg::before,.div-cmg::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(176,141,87,.38),transparent);}
+.inner-head{padding:56px 24px 28px;background:linear-gradient(158deg,#1C1917 0%,#2E2420 55%,#3D302A 100%);position:relative;overflow:hidden;}
+.inner-head::before{content:'';position:absolute;top:-40px;right:-40px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(176,141,87,.13) 0%,transparent 70%);pointer-events:none;}
+.inner-head::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(176,141,87,.28),transparent);}
+.access-btn{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-radius:20px;cursor:pointer;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.045);transition:background .2s,border-color .2s,transform .18s;width:100%;}
+.access-btn:hover{background:rgba(255,255,255,.1);border-color:rgba(176,141,87,.3);transform:translateY(-1px);}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const { useState, useEffect, useRef } = React;
+
+/* ══ PALETA ══ */
+const P = {
+  negro:"#1C1917",negro2:"#2E2420",negro3:"#3D302A",
+  dorado:"#B08D57",dorado2:"#D4A96A",doradoL:"#E8D9BC",
+  crema:"#FAF6EF",rosa:"#C9818C",tinta:"#1C1917",mu:"#9E8070",
+};
+
+/* ══ STORAGE ══ */
+const getData = k => { try{ const v=localStorage.getItem(k); return v?JSON.parse(v):null; }catch{return null;} };
+const saveData = (k,v) => { try{ localStorage.setItem(k,JSON.stringify(v)); return true; }catch{return false;} };
+
+/* ══ DATOS ══ */
+const AREAS = [
+  {id:"calma",label:"Calma interior"},{id:"proposito",label:"Propósito"},
+  {id:"cuerpo",label:"Cuerpo y energía"},{id:"relaciones",label:"Relaciones"},
+  {id:"autovalia",label:"Autovalía"},{id:"abundancia",label:"Abundancia"},
+  {id:"espiritualidad",label:"Espíritu"},{id:"crecimiento",label:"Crecimiento"},
+  {id:"gozo",label:"Gozo y creatividad"},{id:"entorno",label:"Entorno y hogar"},
+];
+const MOODS = [
+  {id:0,label:"Bloqueo",hex:"#2D1018",pale:"#F0E0E4"},
+  {id:1,label:"Miedo",hex:"#6B3040",pale:"#F4DDE3"},
+  {id:2,label:"Resistencia",hex:"#9A5060",pale:"#FAE6E9"},
+  {id:3,label:"Aceptación",hex:"#C2847A",pale:"#FAEAE8"},
+  {id:4,label:"Confianza",hex:"#B08D57",pale:"#F7EDDA"},
+  {id:5,label:"Calma",hex:"#8BA07A",pale:"#EDF4E8"},
+  {id:6,label:"Plenitud",hex:"#6E9E62",pale:"#E4F0E0"},
+];
+const PHASES = [
+  {id:1,num:"I",name:"Reconocer",
+    desc:"Date cuenta de dónde estás, sin juzgarte. Observa el patrón, la emoción o la herida que se repite.",
+    prompt:"¿Qué emoción o pensamiento se repite en mi vida últimamente?"},
+  {id:2,num:"II",name:"Soltar",
+    desc:"Suelta lo que ya no te sirve: una creencia, una expectativa o un rol que ya no eres tú.",
+    prompt:"¿Qué estoy dispuesta a soltar hoy?"},
+  {id:3,num:"III",name:"Integrar",
+    desc:"Convierte el aprendizaje en parte de ti. Practica, repite y sostiene el cambio en tu día a día.",
+    prompt:"¿Cómo puedo sostener este cambio en mi rutina diaria?"},
+  {id:4,num:"IV",name:"Florecer",
+    desc:"Permítete brillar desde tu nueva versión, con calma y propósito.",
+    prompt:"¿Cómo se ve mi bienestar floreciendo hoy?"},
+];
+const QUOTES = [
+  "Abraza el presente, ahí es donde florece tu bienestar.",
+  "Tu calma no depende de que todo esté resuelto.",
+  "Cada pausa consciente es un acto de amor propio.",
+  "No estás rota, estás floreciendo.",
+  "Entre lo que sientes y lo que haces, siempre hay un espacio tuyo.",
+  "Soltar también es avanzar.",
+  "Tu ritmo es válido, no hay prisa en tu proceso.",
+  "La guía que buscas también vive dentro de ti.",
+  "Hoy puedes elegir la calma, una respiración a la vez.",
+  "Mejorar no es exigirte más, es escucharte mejor.",
+];
+
+/* ══ UTILS ══ */
+const todayISO  = () => new Date().toISOString().slice(0,10);
+const dayOfYear = d => Math.floor((d-new Date(d.getFullYear(),0,0))/86400000);
+const fmtDate   = d => { const s=d.toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"}); return s[0].toUpperCase()+s.slice(1); };
+const fmtShort  = iso => new Date(iso+"T00:00:00").toLocaleDateString("es-ES",{day:"numeric",month:"short"});
+
+/* ══ ICONOS SVG ══ */
+const IcoHome = () => <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>;
+const IcoHeart = () => <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>;
+const IcoTrend = () => <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>;
+const IcoCompass = () => <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>;
+const IcoCheck = ({s=14}) => <svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>;
+const IcoChevron = ({deg=0}) => <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{transform:`rotate(${deg}deg)`,transition:"transform .2s"}}><polyline points="6 9 12 15 18 9"/></svg>;
+const IcoPencil = () => <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>;
+const IcoJournal = ({s=22,c="currentColor"}) => <svg width={s} height={s} viewBox="0 0 22 22" fill="none" strokeLinecap="round" strokeLinejoin="round"><rect x="4" y="2" width="13" height="18" rx="2" stroke={c} strokeWidth="1.2"/><path d="M4 6 L17 6" stroke={c} strokeWidth="1"/><path d="M7 10 L14 10" stroke={c} strokeWidth="1"/><path d="M7 13 L11 13" stroke={c} strokeWidth="1"/><path d="M2 4 L4 4 M2 10 L4 10 M2 16 L4 16" stroke={c} strokeWidth="1.2"/></svg>;
+const IcoWheel = ({s=22,c="currentColor"}) => <svg width={s} height={s} viewBox="0 0 22 22" fill="none" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="8.5" stroke={c} strokeWidth="1.1"/><circle cx="11" cy="11" r="2.5" stroke={c} strokeWidth="1.1"/><line x1="11" y1="2.5" x2="11" y2="8.5" stroke={c} strokeWidth="1" opacity=".5"/><line x1="11" y1="13.5" x2="11" y2="19.5" stroke={c} strokeWidth="1" opacity=".5"/><line x1="2.5" y1="11" x2="8.5" y2="11" stroke={c} strokeWidth="1" opacity=".5"/><line x1="13.5" y1="11" x2="19.5" y2="11" stroke={c} strokeWidth="1" opacity=".5"/><line x1="4.4" y1="4.4" x2="8.7" y2="8.7" stroke={c} strokeWidth="1" opacity=".4"/><line x1="13.3" y1="13.3" x2="17.6" y2="17.6" stroke={c} strokeWidth="1" opacity=".4"/><line x1="17.6" y1="4.4" x2="13.3" y2="8.7" stroke={c} strokeWidth="1" opacity=".4"/><line x1="8.7" y1="13.3" x2="4.4" y2="17.6" stroke={c} strokeWidth="1" opacity=".4"/></svg>;
+const IcoPath = ({s=22,c="currentColor"}) => <svg width={s} height={s} viewBox="0 0 22 22" fill="none" strokeLinecap="round" strokeLinejoin="round"><path d="M4 18 Q6 10 11 11 Q16 12 18 4" stroke={c} strokeWidth="1.3"/><circle cx="18" cy="4" r="1.5" fill={c}/><path d="M9 14 L7 17 L10 16" stroke={c} strokeWidth="1.1"/><path d="M14 8 L15 5 L12 6" stroke={c} strokeWidth="1.1" opacity=".6"/></svg>;
+const IcoSeed = ({s=16,c="currentColor"}) => <svg width={s} height={s} viewBox="0 0 22 22" fill="none" strokeLinecap="round" strokeLinejoin="round"><ellipse cx="11" cy="13" rx="5" ry="6.5" stroke={c} strokeWidth="1.2"/><path d="M11 6.5 L11 1" stroke={c} strokeWidth="1.2"/><path d="M11 10 Q14 7 17 7" stroke={c} strokeWidth="1.2"/><path d="M11 8 Q8 5 5 6" stroke={c} strokeWidth="1.2"/></svg>;
+const IcoLeaf = ({s=16,c="currentColor"}) => <svg width={s} height={s} viewBox="0 0 22 22" fill="none" strokeLinecap="round" strokeLinejoin="round"><path d="M4 18 Q4 4 18 4 Q18 18 4 18Z" stroke={c} strokeWidth="1.2"/><path d="M4 18 L14 8" stroke={c} strokeWidth="1" opacity=".6"/></svg>;
+const IcoBranch = ({s=16,c="currentColor"}) => <svg width={s} height={s} viewBox="0 0 22 22" fill="none" strokeLinecap="round" strokeLinejoin="round"><path d="M11 20 L11 4" stroke={c} strokeWidth="1.3"/><path d="M11 14 Q15 11 18 12" stroke={c} strokeWidth="1.2"/><path d="M11 10 Q7 7 4 8" stroke={c} strokeWidth="1.2"/><circle cx="11" cy="4" r="1.2" fill={c}/></svg>;
+const IcoBloom = ({s=16,c="currentColor"}) => <svg width={s} height={s} viewBox="0 0 22 22" fill="none" strokeLinecap="round" strokeLinejoin="round"><ellipse cx="11" cy="5.5" rx="2.8" ry="5" stroke={c} strokeWidth="1.1"/><ellipse cx="11" cy="5.5" rx="2.8" ry="5" stroke={c} strokeWidth="1.1" transform="rotate(60,11,11)"/><ellipse cx="11" cy="5.5" rx="2.8" ry="5" stroke={c} strokeWidth="1.1" transform="rotate(120,11,11)"/><ellipse cx="11" cy="5.5" rx="2.8" ry="5" stroke={c} strokeWidth="1.1" transform="rotate(180,11,11)"/><ellipse cx="11" cy="5.5" rx="2.8" ry="5" stroke={c} strokeWidth="1.1" transform="rotate(240,11,11)"/><ellipse cx="11" cy="5.5" rx="2.8" ry="5" stroke={c} strokeWidth="1.1" transform="rotate(300,11,11)"/><circle cx="11" cy="11" r="2.5" stroke={c} strokeWidth="1.1"/></svg>;
+const IcoSpectrum = ({hex,s=18}) => <svg width={s} height={s} viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="7.5" stroke={hex} strokeWidth="1.2"/><circle cx="9" cy="9" r="4" fill={hex} opacity=".3"/><circle cx="9" cy="9" r="1.8" fill={hex}/></svg>;
+const IcoStar = ({s=12,c="#B08D57"}) => <svg width={s} height={s} viewBox="0 0 12 12" fill={c}><path d="M6 0 L6.9 5.1 L12 6 L6.9 6.9 L6 12 L5.1 6.9 L0 6 L5.1 5.1 Z"/></svg>;
+
+const PHASE_ICONS = { 1:IcoSeed, 2:IcoLeaf, 3:IcoBranch, 4:IcoBloom };
+
+/* ══ RADAR CHART SVG CUSTOM ══ */
+function RadarChart({ data }) {
+  const cx=130, cy=125, r=95, n=data.length;
+  const pts = (val) => data.map((_,i) => {
+    const a = (Math.PI*2*i/n) - Math.PI/2;
+    const rv = (val[i]/10)*r;
+    return [cx+rv*Math.cos(a), cy+rv*Math.sin(a)];
+  });
+  const gridPts = (pct) => data.map((_,i) => {
+    const a=(Math.PI*2*i/n)-Math.PI/2;
+    return [cx+r*pct*Math.cos(a), cy+r*pct*Math.sin(a)];
+  });
+  const toPath = pts => pts.map((p,i)=>`${i===0?"M":"L"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ")+"Z";
+  const vals = data.map(d=>d.value);
+  const dataPath = toPath(pts(vals));
+
+  return (
+    <svg width="100%" viewBox="0 0 260 250" style={{display:"block"}}>
+      {[.25,.5,.75,1].map(pct=>(
+        <path key={pct} d={toPath(gridPts(pct))}
+          fill="none" stroke="rgba(176,141,87,.15)" strokeWidth="1"/>
+      ))}
+      {data.map((_,i)=>{
+        const a=(Math.PI*2*i/n)-Math.PI/2;
+        const lx=cx+r*Math.cos(a), ly=cy+r*Math.sin(a);
+        const tx=cx+(r+18)*Math.cos(a), ty=cy+(r+18)*Math.sin(a);
+        return (
+          <g key={i}>
+            <line x1={cx} y1={cy} x2={lx} y2={ly} stroke="rgba(176,141,87,.12)" strokeWidth="1"/>
+            <text x={tx} y={ty} textAnchor="middle" dominantBaseline="middle"
+              fontSize="8" fill="#9E8070" fontFamily="Jost,sans-serif"
+              style={{userSelect:"none"}}>{data[i].area}</text>
+          </g>
+        );
+      })}
+      <path d={dataPath} fill="#B08D57" fillOpacity=".22" stroke="#B08D57" strokeWidth="1.8"/>
+    </svg>
+  );
+}
+
+/* ══ FLOR ══ */
+function Flor({ level=0, size=150, dark=false }) {
+  const g=dark?"#B08D57":"#C9818C", g2=dark?"#D4A96A":"#B08D57";
+  return (
+    <svg width={size} height={size+24} viewBox="0 0 160 184" aria-hidden="true" style={{display:"block",margin:"0 auto"}}>
+      {level>0&&<>
+        <circle cx="80" cy="88" r="52" fill={g} opacity=".06" style={{animation:"breathe 4s ease-in-out infinite"}}/>
+        <circle cx="80" cy="88" r="34" fill={g2} opacity=".05" style={{animation:"glowP 3.2s ease-in-out infinite"}}/>
+      </>}
+      <path d="M80 184 L80 122" stroke={dark?"rgba(176,141,87,.5)":P.dorado} strokeWidth="2.2" fill="none" strokeLinecap="round"/>
+      <path d="M80 168 Q60 156 54 138" stroke={dark?"rgba(176,141,87,.36)":P.rosa} strokeWidth="1.6" fill="none" strokeLinecap="round"/>
+      <path d="M80 152 Q100 140 106 122" stroke={dark?"rgba(176,141,87,.36)":P.rosa} strokeWidth="1.6" fill="none" strokeLinecap="round"/>
+      <g transform="translate(80,86)">
+        {[0,1,2,3,4,5].map(i=>{
+          const on=i<level;
+          const fill=i%2===0?(dark?"#B08D57":"#C9818C"):(dark?"#D4A96A":"#B08D57");
+          return <ellipse key={i} cx="0" cy="-28" rx="12.5" ry="24" fill={fill}
+            opacity={on?(dark?.85:.75):.09} transform={`rotate(${i*60})`}
+            style={{transition:"all 680ms cubic-bezier(.34,1.56,.64,1)",
+              animation:on?`breathe ${2.7+i*.3}s ease-in-out infinite`:"none"}}/>;
+        })}
+        <circle r="14" fill={dark?"#C9A050":"#B08D57"}/>
+        <circle r="8.5" fill="#7A5F35"/>
+        <circle r="3.5" fill="rgba(250,242,220,.5)"/>
+      </g>
+    </svg>
+  );
+}
+
+/* ══ INICIO ══ */
+function Inicio({profile,onSaveName,ruedaHistory,diarioEntries,fases,bloomLevel,goTo}) {
+  const [editing,setEditing]=useState(false);
+  const [draft,setDraft]=useState(profile.name||"");
+  const fase=PHASES.find(p=>p.id===fases.current)||PHASES[0];
+  const ultima=ruedaHistory[0];
+  const prom=ultima?(Object.values(ultima.scores).reduce((a,b)=>a+b,0)/10).toFixed(1):null;
+  const quote=QUOTES[dayOfYear(new Date())%QUOTES.length];
+  const PhaseIco=PHASE_ICONS[fase.id];
+
+  return (
+    <div style={{background:`linear-gradient(168deg,${P.negro} 0%,${P.negro2} 52%,${P.negro3} 100%)`,minHeight:"100svh",paddingBottom:96}}>
+      <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",padding:"52px 26px 0"}}>
+        <div>
+          <div style={{fontSize:9,fontWeight:600,letterSpacing:".34em",textTransform:"uppercase",color:P.dorado,marginBottom:3}}>CMG®</div>
+          <div style={{fontFamily:"Fraunces,serif",fontStyle:"italic",fontSize:11,color:"rgba(255,255,255,.28)",letterSpacing:".06em"}}>Calma · Mejora · Guía</div>
+        </div>
+        <div style={{fontSize:11,color:"rgba(255,255,255,.25)",textAlign:"right",lineHeight:1.5,marginTop:2}}>{fmtDate(new Date())}</div>
+      </div>
+
+      <div style={{textAlign:"center",padding:"28px 26px 0"}}>
+        <div style={{display:"inline-flex",alignItems:"center",gap:8,marginBottom:4}}>
+          {editing ? (
+            <input type="text" value={draft} onChange={e=>setDraft(e.target.value)}
+              onBlur={()=>{setEditing(false);onSaveName(draft.trim());}}
+              onKeyDown={e=>e.key==="Enter"&&e.target.blur()}
+              style={{fontFamily:"Fraunces,serif",fontSize:32,fontWeight:200,color:P.crema,
+                background:"transparent",border:"none",borderBottom:"1px solid rgba(176,141,87,.45)",
+                outline:"none",textAlign:"center",width:220}}
+              autoFocus/>
+          ) : (
+            <h1 style={{fontFamily:"Fraunces,serif",fontWeight:200,fontSize:32,color:P.crema,letterSpacing:"-.02em",lineHeight:1.1}}>
+              {profile.name?`Hola, ${profile.name}`:"Hola"}
+            </h1>
+          )}
+          <button onClick={()=>setEditing(true)} style={{border:"none",background:"none",cursor:"pointer",color:"rgba(176,141,87,.4)",paddingTop:8}}><IcoPencil/></button>
+        </div>
+        <div style={{margin:"4px 0 18px"}}><Flor level={bloomLevel} size={148} dark/></div>
+        <div style={{position:"relative",maxWidth:290,margin:"0 auto 32px"}}>
+          <div style={{position:"absolute",top:-14,left:4,fontFamily:"Fraunces,serif",fontSize:56,color:"rgba(176,141,87,.12)",lineHeight:1,fontWeight:200,userSelect:"none"}}>"</div>
+          <blockquote style={{fontFamily:"Fraunces,serif",fontStyle:"italic",fontSize:16,fontWeight:200,color:"rgba(255,255,255,.6)",lineHeight:1.76,padding:"10px 18px",position:"relative",zIndex:1}}>{quote}</blockquote>
+        </div>
+      </div>
+
+      <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:10,padding:"0 20px 28px"}}>
+        {[
+          {val:fase.name,sub:"Fase actual",ico:<PhaseIco s={15} c="rgba(176,141,87,.65)"/>},
+          {val:prom??"—",sub:"Bienestar",ico:null},
+          {val:String(diarioEntries.length),sub:"Registros",ico:null},
+        ].map((s,i)=>(
+          <div key={i} className="card-glass" style={{padding:"14px 10px",textAlign:"center"}}>
+            {s.ico&&<div style={{display:"flex",justifyContent:"center",marginBottom:4}}>{s.ico}</div>}
+            <div style={{fontFamily:"Fraunces,serif",fontWeight:300,fontSize:16,color:P.crema,lineHeight:1.2,marginBottom:3}}>{s.val}</div>
+            <div style={{fontSize:9,color:"rgba(255,255,255,.3)",fontWeight:600,letterSpacing:".12em",textTransform:"uppercase"}}>{s.sub}</div>
+          </div>
+        ))}
+      </div>
+
+      <div style={{padding:"0 22px"}}>
+        <div style={{display:"flex",alignItems:"center",gap:12,marginBottom:16}}>
+          <span style={{fontSize:9,fontWeight:600,letterSpacing:".3em",textTransform:"uppercase",color:"rgba(176,141,87,.5)"}}>Tu espacio</span>
+          <span style={{flex:1,height:1,background:"linear-gradient(90deg,rgba(176,141,87,.3),transparent)"}}/>
+        </div>
+        <div style={{display:"flex",flexDirection:"column",gap:10}}>
+          {[
+            {id:"calma",Ic:IcoJournal,title:"Calma",sub:"Diario emocional de hoy"},
+            {id:"mejora",Ic:IcoWheel,title:"Mejora",sub:"Rueda de Vida Consciente"},
+            {id:"guia",Ic:IcoPath,title:"Guía",sub:"Tu proceso de transformación"},
+          ].map(item=>(
+            <button key={item.id} onClick={()=>goTo(item.id)} className="access-btn">
+              <div style={{display:"flex",alignItems:"center",gap:14}}>
+                <div style={{width:44,height:44,borderRadius:14,flexShrink:0,background:"rgba(176,141,87,.09)",border:"1px solid rgba(176,141,87,.18)",display:"flex",alignItems:"center",justifyContent:"center"}}>
+                  <item.Ic s={22} c="rgba(176,141,87,.75)"/>
+                </div>
+                <div style={{textAlign:"left"}}>
+                  <div style={{fontFamily:"Fraunces,serif",fontWeight:300,fontSize:18,color:P.crema,letterSpacing:"-.01em",lineHeight:1.2}}>{item.title}</div>
+                  <div style={{fontSize:11,color:"rgba(255,255,255,.36)",marginTop:3}}>{item.sub}</div>
+                </div>
+              </div>
+              <div style={{width:28,height:28,borderRadius:"50%",border:"1px solid rgba(176,141,87,.28)",display:"flex",alignItems:"center",justifyContent:"center"}}>
+                <IcoChevron deg={-90}/>
+              </div>
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ══ CALMA ══ */
+function Calma({entries,onSave}) {
+  const [mood,setMood]=useState(null);
+  const [text,setText]=useState("");
+  const [openId,setOpenId]=useState(null);
+  const handleSave=()=>{ if(mood===null||!text.trim())return; onSave(mood,text.trim()); setMood(null);setText(""); };
+
+  return (
+    <div style={{background:P.crema,minHeight:"100svh",paddingBottom:96}}>
+      <div className="inner-head">
+        <div style={{fontSize:9,fontWeight:600,letterSpacing:".28em",textTransform:"uppercase",color:"rgba(176,141,87,.65)",marginBottom:12}}>C — Calma</div>
+        <h1 style={{fontFamily:"Fraunces,serif",fontWeight:200,fontSize:34,color:P.crema,lineHeight:1.12,letterSpacing:"-.01em",marginBottom:10}}>Diario emocional</h1>
+        <p style={{fontFamily:"Fraunces,serif",fontStyle:"italic",fontSize:14,color:"rgba(255,255,255,.45)",lineHeight:1.65}}>¿Cómo te sientes hoy? Escribe sin juzgarte.</p>
+      </div>
+      <div style={{padding:"26px 22px 0"}}>
+        <div className="card-cmg" style={{padding:"20px 18px",marginBottom:16}}>
+          <div style={{fontSize:9,fontWeight:600,letterSpacing:".24em",textTransform:"uppercase",color:P.dorado,marginBottom:16}}>Estado emocional</div>
+          <div style={{display:"flex",gap:1,marginBottom:14,borderRadius:12,overflow:"hidden",height:7}}>
+            {MOODS.map(m=>(
+              <div key={m.id} onClick={()=>setMood(m.id)} style={{flex:1,background:m.hex,cursor:"pointer",opacity:mood===m.id?1:mood===null?.55:.2,transition:"opacity .2s, transform .2s",transform:mood===m.id?"scaleY(1.7)":"scaleY(1)",transformOrigin:"center"}}/>
+            ))}
+          </div>
+          <div style={{display:"flex",flexWrap:"wrap",gap:8,justifyContent:"center"}}>
+            {MOODS.map(m=>{
+              const on=mood===m.id;
+              return (
+                <button key={m.id} onClick={()=>setMood(m.id)} style={{display:"flex",flexDirection:"column",alignItems:"center",gap:6,padding:"11px 10px",minWidth:60,borderRadius:16,cursor:"pointer",border:on?`1.5px solid ${m.hex}`:"1px solid rgba(176,141,87,.14)",background:on?m.pale:"#fff",transition:"all .18s ease",boxShadow:on?`0 4px 14px ${m.hex}28`:"none"}}>
+                  <IcoSpectrum hex={m.hex} s={18}/>
+                  <span style={{fontSize:10,fontWeight:on?600:400,color:on?m.hex:P.mu,transition:"color .18s"}}>{m.label}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+        <div className="card-cmg" style={{padding:"20px 18px",marginBottom:16}}>
+          <div style={{fontSize:9,fontWeight:600,letterSpacing:".24em",textTransform:"uppercase",color:P.dorado,marginBottom:12}}>Tu reflexión</div>
+          <textarea value={text} onChange={e=>setText(e.target.value)} rows={5} placeholder="¿Qué sientes hoy? No hay respuestas correctas, solo tu verdad…" style={{color:P.tinta}}/>
+        </div>
+        <button onClick={handleSave} disabled={mood===null||!text.trim()} className="btn-d" style={{width:"100%",padding:"14px 0",marginBottom:32}}>Guardar registro de hoy</button>
+        <div className="div-cmg" style={{marginBottom:18}}>Tus entradas</div>
+        {entries.length===0 ? (
+          <div className="card-cmg" style={{padding:"36px 24px",textAlign:"center",background:"linear-gradient(135deg,#FFFBF5,#FAF6EF)"}}>
+            <div style={{display:"flex",justifyContent:"center",marginBottom:14,opacity:.3}}><IcoJournal s={36} c={P.dorado}/></div>
+            <p style={{fontFamily:"Fraunces,serif",fontStyle:"italic",fontSize:15,color:P.mu,lineHeight:1.72}}>Tu primer registro es un acto de calma.</p>
+          </div>
+        ) : (
+          <div style={{display:"flex",flexDirection:"column",gap:8}}>
+            {entries.map(e=>{
+              const m=MOODS.find(x=>x.id===e.mood);
+              const open=openId===e.id;
+              return (
+                <div key={e.id} className="card-cmg" style={{overflow:"hidden"}}>
+                  <button onClick={()=>setOpenId(open?null:e.id)} style={{display:"flex",alignItems:"center",justifyContent:"space-between",padding:"15px 18px",width:"100%",background:"none",border:"none",cursor:"pointer"}}>
+                    <div style={{display:"flex",alignItems:"center",gap:10}}>
+                      <IcoSpectrum hex={m?.hex||"#B08D57"} s={14}/>
+                      <span style={{fontSize:14,fontWeight:600,color:P.tinta}}>{m?.label}</span>
+                      <span style={{fontSize:11,color:P.mu}}>· {fmtShort(e.date)}</span>
+                    </div>
+                    <IcoChevron deg={open?180:0}/>
+                  </button>
+                  {open&&<div style={{padding:"0 18px 18px",borderTop:"1px solid rgba(176,141,87,.1)"}}>
+                    <p style={{fontSize:14,color:P.tinta,lineHeight:1.8,paddingTop:14}}>{e.text}</p>
+                  </div>}
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/* ══ MEJORA ══ */
+function Mejora({history,onSave}) {
+  const [draft,setDraft]=useState(Object.fromEntries(AREAS.map(a=>[a.id,5])));
+  const data=AREAS.map(a=>({area:a.label,value:draft[a.id]}));
+
+  return (
+    <div style={{background:P.crema,minHeight:"100svh",paddingBottom:96}}>
+      <div className="inner-head">
+        <div style={{fontSize:9,fontWeight:600,letterSpacing:".28em",textTransform:"uppercase",color:"rgba(176,141,87,.65)",marginBottom:12}}>M — Mejora</div>
+        <h1 style={{fontFamily:"Fraunces,serif",fontWeight:200,fontSize:34,color:P.crema,lineHeight:1.12,letterSpacing:"-.01em",marginBottom:10}}>Rueda de Vida Consciente</h1>
+        <p style={{fontFamily:"Fraunces,serif",fontStyle:"italic",fontSize:14,color:"rgba(255,255,255,.45)",lineHeight:1.65}}>Mueve cada área del 0 al 10 según cómo la sientes hoy.</p>
+      </div>
+      <div style={{padding:"26px 22px 0"}}>
+        <div className="card-cmg" style={{padding:"18px 8px 12px",marginBottom:18}}>
+          <RadarChart data={data}/>
+        </div>
+        <div className="card-cmg" style={{padding:"22px 20px",marginBottom:16}}>
+          <div style={{fontSize:9,fontWeight:600,letterSpacing:".24em",textTransform:"uppercase",color:P.dorado,marginBottom:18}}>Ajusta cada área</div>
+          {AREAS.map(a=>(
+            <div key={a.id} style={{display:"flex",alignItems:"center",gap:12,marginBottom:13}}>
+              <span style={{fontSize:12,color:P.tinta,minWidth:112,fontWeight:400}}>{a.label}</span>
+              <input type="range" min={0} max={10} step={1} value={draft[a.id]}
+                onChange={e=>setDraft(d=>({...d,[a.id]:Number(e.target.value)}))}/>
+              <span style={{fontSize:13,fontWeight:700,color:P.dorado,minWidth:20,textAlign:"right"}}>{draft[a.id]}</span>
+            </div>
+          ))}
+        </div>
+        <button onClick={()=>onSave(draft)} className="btn-d" style={{width:"100%",padding:"14px 0",marginBottom:32}}>Guardar registro de hoy</button>
+        <div className="div-cmg" style={{marginBottom:18}}>Tu evolución</div>
+        {history.length===0 ? (
+          <div className="card-cmg" style={{padding:"36px 24px",textAlign:"center"}}>
+            <div style={{display:"flex",justifyContent:"center",marginBottom:14,opacity:.3}}><IcoWheel s={36} c={P.dorado}/></div>
+            <p style={{fontFamily:"Fraunces,serif",fontStyle:"italic",fontSize:15,color:P.mu,lineHeight:1.72}}>Guarda tu primera rueda para ver tu evolución.</p>
+          </div>
+        ) : (
+          <div style={{display:"flex",flexDirection:"column",gap:8}}>
+            {history.map((h,i)=>{
+              const avg=(Object.values(h.scores).reduce((a,b)=>a+b,0)/10).toFixed(1);
+              return (
+                <div key={i} className="card-cmg" style={{padding:"16px 20px"}}>
+                  <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:10}}>
+                    <span style={{fontSize:13,color:P.tinta,fontWeight:500}}>{fmtShort(h.date)}</span>
+                    <span style={{fontFamily:"Fraunces,serif",fontSize:20,fontWeight:300,color:P.dorado}}>{avg}<span style={{fontSize:12,color:P.mu}}>/10</span></span>
+                  </div>
+                  <div style={{height:2,background:"rgba(176,141,87,.14)",borderRadius:4,overflow:"hidden"}}>
+                    <div className="prog-g" style={{width:`${Number(avg)*10}%`}}/>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/* ══ GUÍA ══ */
+function Guia({fases,onUpdate}) {
+  const [expanded,setExpanded]=useState(fases.current);
+  const [notesDraft,setNotesDraft]=useState(fases.notes);
+  const done=fases.completed.filter(Boolean).length;
+  const saveNote=id=>onUpdate({...fases,notes:{...fases.notes,[id]:notesDraft[id]||""}});
+  const completePhase=id=>{
+    const c=[...fases.completed]; c[id-1]=true;
+    const cur=id<4?id+1:4;
+    onUpdate({...fases,completed:c,current:cur,notes:{...fases.notes,[id]:notesDraft[id]||""}});
+    setExpanded(id<4?id+1:id);
+  };
+
+  return (
+    <div style={{background:P.crema,minHeight:"100svh",paddingBottom:96}}>
+      <div className="inner-head">
+        <div style={{fontSize:9,fontWeight:600,letterSpacing:".28em",textTransform:"uppercase",color:"rgba(176,141,87,.65)",marginBottom:12}}>G — Guía</div>
+        <h1 style={{fontFamily:"Fraunces,serif",fontWeight:200,fontSize:34,color:P.crema,lineHeight:1.12,letterSpacing:"-.01em",marginBottom:10}}>Tu proceso CMG®</h1>
+        <div style={{marginTop:18}}>
+          <div style={{display:"flex",justifyContent:"space-between",fontSize:11,color:"rgba(255,255,255,.32)",marginBottom:8}}>
+            <span style={{letterSpacing:".06em"}}>Avance</span>
+            <span style={{color:P.dorado2,fontWeight:600}}>{done}/4 fases</span>
+          </div>
+          <div style={{height:2,background:"rgba(255,255,255,.1)",borderRadius:4,overflow:"hidden",marginBottom:20}}>
+            <div className="prog-g" style={{width:`${(done/4)*100}%`}}/>
+          </div>
+          <div style={{display:"flex",justifyContent:"space-between"}}>
+            {PHASES.map(p=>{
+              const isDone=fases.completed[p.id-1], isCur=p.id===fases.current&&!isDone;
+              const PIco=PHASE_ICONS[p.id];
+              return (
+                <div key={p.id} style={{display:"flex",flexDirection:"column",alignItems:"center",gap:7}}>
+                  <div style={{width:36,height:36,borderRadius:"50%",background:isDone?P.dorado:isCur?"rgba(176,141,87,.14)":"rgba(255,255,255,.06)",border:isCur?"1.5px solid rgba(176,141,87,.65)":isDone?"none":"1px solid rgba(255,255,255,.1)",display:"flex",alignItems:"center",justifyContent:"center",transition:"all .35s",boxShadow:isDone?"0 0 14px rgba(176,141,87,.38)":"none"}}>
+                    {isDone?<IcoCheck s={14}/>:<PIco s={16} c={isCur?"rgba(176,141,87,.85)":"rgba(255,255,255,.28)"}/>}
+                  </div>
+                  <span style={{fontSize:9,fontWeight:600,letterSpacing:".06em",color:isDone?P.dorado2:isCur?"rgba(176,141,87,.8)":"rgba(255,255,255,.26)"}}>{p.name}</span>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+
+      <div style={{padding:"26px 22px 0",display:"flex",flexDirection:"column",gap:12}}>
+        {PHASES.map(p=>{
+          const isDone=fases.completed[p.id-1], isCur=p.id===fases.current&&!isDone, open=expanded===p.id;
+          const PIco=PHASE_ICONS[p.id];
+          return (
+            <div key={p.id} className="card-cmg" style={{overflow:"hidden",border:isCur?"1px solid rgba(176,141,87,.35)":"1px solid rgba(176,141,87,.12)",background:isDone?"rgba(176,141,87,.025)":"#fff"}}>
+              {isCur&&<div style={{height:2,background:"linear-gradient(90deg,transparent,#B08D57 30%,#E8D9BC 65%,transparent)",animation:"lineIn .6s ease"}}/>}
+              <button onClick={()=>setExpanded(open?null:p.id)} style={{display:"flex",alignItems:"center",justifyContent:"space-between",padding:"17px 20px",width:"100%",background:"none",border:"none",cursor:"pointer"}}>
+                <div style={{display:"flex",alignItems:"center",gap:14}}>
+                  <div style={{display:"flex",flexDirection:"column",alignItems:"center",gap:4,minWidth:36}}>
+                    <div style={{fontFamily:"Fraunces,serif",fontWeight:200,fontSize:20,color:isDone?P.dorado:isCur?P.tinta:"#C8B8B8",lineHeight:1}}>{isDone?"✓":p.num}</div>
+                    <PIco s={14} c={isDone?P.dorado:isCur?P.dorado:"#C8B8B8"}/>
+                  </div>
+                  <div>
+                    <div style={{fontFamily:"Fraunces,serif",fontWeight:300,fontSize:18,color:isDone||isCur?P.tinta:"#C0B0B4",letterSpacing:"-.01em",lineHeight:1.25}}>{p.name}</div>
+                    {isCur&&<div style={{fontSize:9,color:P.dorado,fontWeight:600,letterSpacing:".2em",textTransform:"uppercase",marginTop:3}}>En curso</div>}
+                    {isDone&&<div style={{fontSize:9,color:"#6E9E62",fontWeight:600,letterSpacing:".2em",textTransform:"uppercase",marginTop:3}}>Completada</div>}
+                  </div>
+                </div>
+                <IcoChevron deg={open?180:0}/>
+              </button>
+              {open&&(
+                <div className="fade-up" style={{padding:"0 20px 20px",borderTop:"1px solid rgba(176,141,87,.1)"}}>
+                  <p style={{fontSize:14,color:P.tinta,lineHeight:1.82,paddingTop:16}}>{p.desc}</p>
+                  <div style={{display:"flex",gap:12,marginTop:14,marginBottom:14,padding:"14px 16px",borderRadius:14,background:"linear-gradient(135deg,rgba(176,141,87,.06),rgba(176,141,87,.02))",border:"1px solid rgba(176,141,87,.14)"}}>
+                    <IcoStar s={12} c={P.dorado}/>
+                    <p style={{fontFamily:"Fraunces,serif",fontStyle:"italic",fontSize:14,color:P.dorado,lineHeight:1.72,margin:0}}>{p.prompt}</p>
+                  </div>
+                  <textarea value={notesDraft[p.id]||""} rows={3} onChange={e=>setNotesDraft(d=>({...d,[p.id]:e.target.value}))} placeholder="Escribe tu reflexión aquí…" style={{color:P.tinta}}/>
+                  <div style={{display:"flex",gap:10,marginTop:12}}>
+                    <button onClick={()=>saveNote(p.id)} className="btn-o" style={{flex:1,padding:"11px 0",fontSize:13}}>Guardar nota</button>
+                    {isCur&&<button onClick={()=>completePhase(p.id)} className="btn-d" style={{flex:1,padding:"11px 0",fontSize:13}}>Marcar completada</button>}
+                  </div>
+                </div>
+              )}
+            </div>
+          );
+        })}
+        {done===4&&(
+          <div style={{background:`linear-gradient(145deg,${P.negro} 0%,${P.negro2} 100%)`,borderRadius:24,padding:"38px 24px",textAlign:"center",marginTop:4}}>
+            <Flor level={6} size={120} dark/>
+            <div style={{display:"flex",justifyContent:"center",gap:16,margin:"18px 0 14px",opacity:.4}}>
+              <IcoStar s={10} c={P.dorado}/><IcoStar s={10} c={P.dorado}/><IcoStar s={10} c={P.dorado}/>
+            </div>
+            <p style={{fontFamily:"Fraunces,serif",fontStyle:"italic",fontSize:18,fontWeight:200,color:"rgba(255,255,255,.72)",lineHeight:1.78,maxWidth:270,margin:"0 auto"}}>
+              Has completado tu proceso CMG®.<br/>Florece a tu ritmo — puedes volver<br/>a recorrerlo cuando lo necesites.
+            </p>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/* ══ APP ══ */
+function App() {
+  const [tab,setTab]=useState("inicio");
+  const [load,setLoad]=useState(true);
+  const [profile,setProfile]=useState({name:""});
+  const [ruedaHistory,setRuedaHistory]=useState([]);
+  const [diarioEntries,setDiarioEntries]=useState([]);
+  const [fases,setFases]=useState({current:1,completed:[false,false,false,false],notes:{1:"",2:"",3:"",4:""}});
+  const [toast,setToast]=useState("");
+
+  useEffect(()=>{
+    const p=getData("cmg-profile");       if(p) setProfile(p);
+    const r=getData("cmg-rueda");         if(r) setRuedaHistory(r);
+    const d=getData("cmg-diario");        if(d) setDiarioEntries(d);
+    const f=getData("cmg-fases");         if(f) setFases(f);
+    setLoad(false);
+  },[]);
+
+  const showToast=msg=>{setToast(msg);setTimeout(()=>setToast(""),2100);};
+  const saveName=n=>{const nx={...profile,name:n};setProfile(nx);saveData("cmg-profile",nx);};
+  const saveRueda=scores=>{
+    const snap={date:todayISO(),scores};
+    const nx=[snap,...ruedaHistory.filter(x=>x.date!==todayISO())];
+    setRuedaHistory(nx);
+    if(saveData("cmg-rueda",nx))showToast("Rueda guardada");
+  };
+  const saveDiario=(m,t)=>{
+    const e={id:Date.now().toString(),date:todayISO(),mood:m,text:t};
+    const nx=[e,...diarioEntries];setDiarioEntries(nx);
+    if(saveData("cmg-diario",nx))showToast("Entrada guardada");
+  };
+  const updateFases=nx=>{setFases(nx);if(saveData("cmg-fases",nx))showToast("Guardado");};
+
+  const rc=ruedaHistory.length,dc=diarioEntries.length,fc=fases.completed.filter(Boolean).length;
+  const bloom=Math.min(6,(rc>0?1:0)+(rc>=3?1:0)+(dc>0?1:0)+(dc>=5?1:0)+fc);
+
+  const TABS=[
+    {id:"inicio",label:"Inicio",Ico:IcoHome},
+    {id:"calma",label:"Calma",Ico:IcoHeart},
+    {id:"mejora",label:"Mejora",Ico:IcoTrend},
+    {id:"guia",label:"Guía",Ico:IcoCompass},
+  ];
+
+  if(load) return (
+    <div className="cmg" style={{minHeight:"100svh",background:`linear-gradient(168deg,${P.negro},${P.negro2})`,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center"}}>
+      <Flor level={3} size={130} dark/>
+      <p style={{fontFamily:"Fraunces,serif",fontStyle:"italic",fontSize:15,color:"rgba(176,141,87,.5)",marginTop:22,letterSpacing:".08em"}}>Preparando tu espacio…</p>
+    </div>
+  );
+
+  return (
+    <div className="cmg" style={{maxWidth:480,margin:"0 auto",position:"relative",minHeight:"100svh"}}>
+      <div key={tab} className="fade-up">
+        {tab==="inicio"&&<Inicio profile={profile} onSaveName={saveName} ruedaHistory={ruedaHistory} diarioEntries={diarioEntries} fases={fases} bloomLevel={bloom} goTo={setTab}/>}
+        {tab==="calma"&&<Calma entries={diarioEntries} onSave={saveDiario}/>}
+        {tab==="mejora"&&<Mejora history={ruedaHistory} onSave={saveRueda}/>}
+        {tab==="guia"&&<Guia fases={fases} onUpdate={updateFases}/>}
+      </div>
+      <nav className="nav-cmg">
+        <div style={{maxWidth:480,margin:"0 auto",display:"flex",justifyContent:"space-around"}}>
+          {TABS.map(({id,label,Ico})=>(
+            <button key={id} onClick={()=>setTab(id)} className={"nav-btn "+(tab===id?"on":"off")}>
+              <Ico/>{label}
+            </button>
+          ))}
+        </div>
+      </nav>
+      {toast&&<div className="toast-cmg">{toast}</div>}
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>
